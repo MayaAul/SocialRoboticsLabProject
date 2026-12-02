@@ -1,0 +1,68 @@
+% =====================================================================
+%  UML sequence diagram of ONE round: iPad <-> server <-> ELMO <-> logger.
+%  Standalone TikZ figure -- compiles on Overleaf with pdflatex.
+%  Intended width: ONE ACM sigconf column (~8.5 cm); natural width ~8.3 cm,
+%  use at 100 % or \includegraphics[width=\columnwidth]{sequence_diagram.pdf}.
+% =====================================================================
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta}
+
+% lifeline x positions (cm)
+\newcommand{\xI}{0}      % iPad (participant page)
+\newcommand{\xS}{2.35}   % server (game state machine)
+\newcommand{\xE}{4.65}   % ELMO (REST API)
+\newcommand{\xL}{6.85}   % logger (CSV + JSONL)
+% \msg{from x}{to x}{y}{label}   call / command
+% \ret{from x}{to x}{y}{label}   reply (state returned to the polling iPad)
+% \note{x}{y}{text}              action on a lifeline
+\newcommand{\msg}[4]{\draw[-{Stealth[length=1.6mm]}] (#1,#3) -- node[above=-1.2pt, font=\scriptsize] {#4} (#2,#3);}
+\newcommand{\ret}[4]{\draw[dashed, -{Stealth[length=1.6mm, open]}] (#1,#3) -- node[above=-1.2pt, font=\scriptsize] {#4} (#2,#3);}
+\newcommand{\note}[3]{\node[draw, fill=yellow!15, font=\tiny, inner sep=1.5pt, anchor=west] at (#1,#2) {#3};}
+
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  % ---------------- heads and lifelines
+  \foreach \x/\lname in {\xI/iPad, \xS/Server, \xE/ELMO, \xL/Logger} {
+    \node[draw, fill=blue!6, minimum width=13mm, minimum height=6mm, font=\footnotesize\bfseries]
+      at (\x, 0) {\lname};
+    \draw[dotted, thick, black!50] (\x, -0.3) -- (\x, -10.1);
+  }
+  % activation bar of the server (it drives the whole round)
+  \fill[black!10] (\xS-0.06, -0.55) rectangle (\xS+0.06, -9.85);
+  \draw[black!40] (\xS-0.06, -0.55) rectangle (\xS+0.06, -9.85);
+
+  % ---------------- suggestion: cards locked
+  \msg{\xS}{\xL}{-0.7}{round\_start}
+  \msg{\xS}{\xE}{-1.2}{head $\to$ card $X$}
+  \msg{\xS}{\xE}{-1.7}{play suggestion}
+  \msg{\xI}{\xS}{-2.2}{GET state}
+  \ret{\xS}{\xI}{-2.6}{locked}
+  \note{\xS+0.12}{-3.05}{wait $d_{\mathrm{wav}}{+}\lambda{+}\mu$}
+  \msg{\xS}{\xE}{-3.5}{head $\to$ participant}
+  \msg{\xS}{\xL}{-3.95}{unlock\_ts}
+
+  % ---------------- decision
+  \msg{\xI}{\xS}{-4.45}{GET state}
+  \ret{\xS}{\xI}{-4.85}{unlocked}
+  \note{\xI+0.12}{-5.25}{tap card $C$}
+  \msg{\xI}{\xS}{-5.7}{POST tap($C$)}
+  \msg{\xS}{\xL}{-6.15}{tap\_ts, decision time}
+  \msg{\xS}{\xE}{-6.6}{nod (tilt)}
+
+  % ---------------- reveal + reaction (alt frame)
+  \draw[black!60] (\xS-0.35, -6.85) rectangle (\xE+0.45, -8.35);
+  \node[draw, fill=white, font=\tiny, inner sep=1.2pt, anchor=north west] at (\xS-0.35, -6.85) {alt};
+  \node[font=\tiny, anchor=north east, text=black!70] at (\xE+0.42, -6.88) {[ELMO right]};
+  \msg{\xS}{\xE}{-7.4}{happy eyes + WAV}
+  \draw[black!60, dashed] (\xS-0.35, -7.6) -- (\xE+0.45, -7.6);
+  \node[font=\tiny, anchor=north east, text=black!70] at (\xE+0.42, -7.63) {[ELMO wrong]};
+  \msg{\xS}{\xE}{-8.15}{sad eyes + WAV}
+
+  % ---------------- reveal on the iPad, score, log
+  \msg{\xI}{\xS}{-8.7}{GET state}
+  \ret{\xS}{\xI}{-9.1}{reveal $Y$, score}
+  \msg{\xS}{\xL}{-9.6}{CSV row}
+\end{tikzpicture}
+\end{document}

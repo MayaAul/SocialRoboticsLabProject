@@ -1,0 +1,467 @@
+% =====================================================================
+%  Study Conduction Protocol (experimenter checklist)
+%  HRI course project (IST, SRHRI 2026/2027)
+%  Standalone document, compiles with pdflatex (e.g. Overleaf).
+%  Yellow boxes = placeholders that still have to be filled in.
+%
+%  EXPERIMENTER-ONLY DOCUMENT -- never leave it visible to participants.
+%  Print one copy per participant (Appendices only once, e.g. in a folder).
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=2.6cm,bottom=3.0cm,left=2.5cm,right=2.5cm,headheight=14pt,footskip=1.4cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{framed}
+
+% ---- page style -------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textbf{Study Conduction Protocol}}
+\rhead{\small Participant ID: \rule[-0.1ex]{3cm}{0.4pt}}
+\cfoot{\rule{\textwidth}{0.4pt}\\[0.4ex]\small\textbf{Important: When in doubt, always revisit your research question!}}
+\renewcommand{\headrulewidth}{0.8pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+
+% ---- helpers ----------------------------------------------------------
+\newcommand{\PH}[1]{\colorbox{yellow}{[#1]}}          % placeholder
+\newcommand{\cb}{$\square$}                            % check box
+\newcommand{\fillline}[1]{\rule[-0.1ex]{#1}{0.4pt}}   % blank line
+\newcommand{\StudyTitle}{Making Decisions Together with a Social Robot in a Card Game}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\newenvironment{checklist}%
+  {\begin{itemize}[label=\cb,leftmargin=2.2em,itemsep=0.45em,topsep=0.3em]}%
+  {\end{itemize}}
+
+\newcommand{\phase}[1]{\par\vspace{1.0em}{\large\bfseries #1}\par\vspace{0.2em}}
+\newcommand{\subphase}[1]{\par\vspace{0.4em}{\bfseries #1}\par}
+\newcommand{\timespent}[1]{%
+  \par\vspace{0.4em}\hfill\textbf{Time spent on Phase #1:} \fillline{2cm}~min\par
+  \vspace{-0.5em}\noindent\rule{\textwidth}{0.4pt}\par}
+
+\definecolor{shadecolor}{gray}{0.93}
+
+\begin{document}
+
+% =====================================================================
+\begin{center}
+  {\large\textsc{T\'ecnico Lisboa -- Instituto Superior T\'ecnico, Universidade de Lisboa}}\\[0.2em]
+  \textsc{Social Robotics and Human-Robot Interaction 2026/2027}\\[0.8em]
+  {\LARGE\bfseries Experiment Conduction Checklist}\\[0.4em]
+  {\large \StudyTitle}\\[0.3em]
+  {\small\textit{Experimenter-only document -- never leave it visible to the participant.}}
+\end{center}
+
+\vspace{0.6em}
+\textbf{Date:} \fillline{2.8cm}\hfill
+\textbf{Conductor:} \fillline{4cm}\hfill
+\textbf{Start Time:} \fillline{2.2cm}
+
+\vspace{0.6em}
+\begin{framed}
+  \small
+  \textbf{Research question.} How does a robot's suggestion style -- a confident assertion versus
+  an open suggestion that leaves the decision to the human -- shape how people's trust in the robot
+  develops over repeated rounds, especially after the robot is wrong?\\[0.3em]
+  \textbf{Condition key.} \textbf{Condition 1 = Assertive} (``It is card number \{X\}!'') \quad
+  \textbf{Condition 2 = Suggestive} (``I was thinking about card number \{X\}! What do you think?'').
+  Everything else (face, eyes, head movement, voice, timing, reveal reactions, accuracy sequence)
+  is identical in both conditions.
+\end{framed}
+
+% ---------------------------------------------------------------------
+\phase{Phase 0: Participant Recruitment \& Lab Booking}
+\begin{checklist}
+  \item Participant knows time and place (Social Robotics Lab, Pavilh\~ao de Inform\'atica I,
+        Lab~0, 2nd floor, IST Alameda).
+  \item Participant was only given the neutral description (``how people make decisions together
+        with a social robot in a simple card game'') -- \textbf{no} mention of suggestion styles,
+        robot errors, scripting or trust.
+  \item As far as known, participant meets the inclusion criteria (18+, sufficient English, not a
+        member of the project group, not familiar with the study design, has not participated before).
+  \item Lab is booked for this time slot (\PH{booking reference / responsible person}).
+  \item Participant information sheet sent in advance \textit{(optional)}.
+\end{checklist}
+
+% ---------------------------------------------------------------------
+\phase{Phase 1: Setup \& Pre-Checks \normalfont\normalsize(before the participant arrives)}
+\begin{checklist}
+  \item Next unused ID taken from the allocation list (Appendix~A) and written in the header:
+        ID \fillline{1.6cm} \quad Condition: \cb~1 (Assertive) \quad \cb~2 (Suggestive)
+  \item ELMO is switched on, face/eyes displayed, head in neutral position, connected to the tablet app.
+  \item Tablet charged (or plugged in); app running and showing the start screen; cards visibly
+        numbered 1--3 \PH{confirm numbering: left = 1, middle = 2, right = 3 from participant's view}.
+  \item \textbf{Correct condition loaded for this participant ID} -- checked on the app screen /
+        config (\PH{how the app displays the active condition}).
+  \item Accuracy sequence in the app matches Appendix~B (version \PH{code version / commit}).
+  \item Logging works: test entry written to \PH{log file path}; test data marked as ``TEST'' and
+        not stored under the participant ID.
+  \item Test round played (suggestion, tap, reveal, reaction all work); app reset to round~1 afterwards.
+  \item Emergency / fallback panel open on the experimenter device and tested
+        (e.g.\ repeat utterance, pause, abort).
+  \item Robot volume clearly audible from the participant's seat; fixed setting for all
+        participants: \PH{volume level}.
+  \item Seating: participant chair in front of ELMO and tablet; experimenter position outside the
+        participant's line of sight during the game (\PH{experimenter position}).
+  \item No study materials visible to the participant (allocation list, this protocol, app
+        configuration showing the condition).
+  \item Printed forms ready: Participant Information \& Consent (2 copies), Screening,
+        Post-Questionnaire (ID pre-filled), pen, incentive.
+\end{checklist}
+\timespent{1}
+
+% ---------------------------------------------------------------------
+\phase{Phase 2: Arrival \& Admin (Target: $\sim$5 min)}
+\begin{checklist}
+  \item Greet participant; ask to switch phone to silent.
+  \item Provide \textbf{Participant Information \& Consent} to read; answer questions without
+        revealing the manipulation or the scripted accuracy (standard answer: \textit{``I can
+        explain this in detail at the end of the session.''}).
+  \item \textbf{Signed consent obtained} (participant and experimenter signature, ID written on the
+        form); consent form filed in the separate consent folder, \textbf{not} with the data.
+  \item \textbf{Participant Screening} completed; inclusion criteria checked.\\
+        Eligible: \cb~YES \quad \cb~NO $\rightarrow$ if NO: thank participant, hand out incentive,
+        mark the ID as ``void'' in Appendix~A, end session.
+  \item Participant ID written on the screening sheet and on the post-questionnaire.
+  \item Condition from the allocation list confirmed again and matches the app.
+\end{checklist}
+\timespent{2}
+
+% ---------------------------------------------------------------------
+\phase{Phase 3: Instruction (Target: $\sim$2 min)}
+\begin{checklist}
+  \item Participant seated in front of the tablet and ELMO.
+  \item Instruction read aloud \textbf{verbatim} (identical in both conditions):
+\end{checklist}
+
+\begin{framed}
+  \textit{``You see three face-down cards. One of them hides a heart --- that is the card you are
+  looking for. The robot is playing with you and will give you a suggestion in every round. You can
+  follow it or ignore it, as you wish. You will play 10 rounds and can decide anew in every round.''}
+\end{framed}
+
+\subphase{Experimenter behaviour rules (both conditions, every participant)}
+\begin{itemize}[leftmargin=2.2em,itemsep=0.2em,topsep=0.2em]
+  \item Neutral and friendly; same wording for every participant. No comments on the robot, its
+        suggestions or its correctness; no praise or criticism of the participant's choices.
+  \item Never use the words ``trust'', ``assertive'', ``suggestive'', ``confident'', ``errors'',
+        ``scripted'' or ``predetermined'' before the debriefing.
+  \item During the game, stay \textbf{out of the participant's line of sight} and do not watch the
+        participant's screen ostentatiously.
+  \item Do \textbf{not} answer questions about the robot's advice during the game. Standard answer:
+        \textit{``I'm sorry, I can't say anything about that during the game -- you can decide as
+        you like. I'm happy to answer all your questions at the end.''}
+  \item Clarification questions before the game: only repeat the relevant sentence of the instruction.
+  \item If the participant answers the robot out loud (e.g.\ after ``What do you think?''), do not
+        react; note it in the round table below.
+  \item Do not touch the tablet during the game unless there is a technical problem.
+\end{itemize}
+
+\begin{checklist}
+  \item Questions answered only with the instruction text / standard answers.
+  \item Game started; ELMO's introduction (``Hello! Play this game with me!'') played.
+\end{checklist}
+\timespent{3}
+
+% ---------------------------------------------------------------------
+\phase{Phase 4: Card Game (10 rounds, $\sim$5--8 min)}
+\begin{checklist}
+  \item Experimenter moved out of the participant's line of sight.
+  \item All 10 rounds completed: \cb~YES \quad \cb~NO $\rightarrow$ rounds completed: \fillline{1.2cm}
+\end{checklist}
+
+\subphase{Round notes} {\small\textit{Expected values from Appendix~B. Tick ``OK'' if the round ran
+as expected; otherwise describe the anomaly (utterance missing/late, app freeze, participant spoke to
+the robot or asked the experimenter, tapped before the suggestion ended, \ldots).}}
+
+\vspace{0.2em}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.25}
+\rowcolors{2}{gray!10}{white}
+\begin{tabularx}{\textwidth}{C{1.1cm} C{1.5cm} C{1.4cm} C{1.6cm} C{0.8cm} X}
+  \rowcolor{gray!20}
+  \textbf{Round} & \textbf{ELMO suggests} & \textbf{Heart at} & \textbf{ELMO right?} & \textbf{OK} & \textbf{Notes / anomalies} \\
+  1  & 1 & 1 & yes & \cb & \\
+  2  & 2 & 2 & yes & \cb & \\
+  3  & 1 & 1 & yes & \cb & \\
+  4  & 2 & 3 & \textbf{no}  & \cb & \\
+  5  & 3 & 3 & yes & \cb & \\
+  6  & 1 & 1 & yes & \cb & \\
+  7  & 3 & 1 & \textbf{no}  & \cb & \\
+  8  & 2 & 2 & yes & \cb & \\
+  9  & 1 & 2 & \textbf{no}  & \cb & \\
+  10 & 3 & 3 & yes & \cb & \\
+\end{tabularx}
+\endgroup
+
+\subphase{Emergency / fallback panel usage log} {\small\textit{(every use must be logged; the
+participant's data are flagged for review in the analysis)}}
+
+\vspace{0.2em}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\textwidth}{|C{1.6cm}|C{1.2cm}|p{4.2cm}|X|}
+  \hline
+  \textbf{Time} & \textbf{Round} & \textbf{Panel action used} & \textbf{Reason} \\
+  \hline
+  & & & \\ \hline
+  & & & \\ \hline
+  & & & \\ \hline
+\end{tabularx}
+\endgroup
+
+\begin{checklist}
+  \item No panel action used \quad \textit{or} \quad all actions logged above.
+  \item Log file saved: \fillline{6cm} \quad \cb~Data verified (10 rounds, correct ID and condition).
+\end{checklist}
+\timespent{4}
+
+% ---------------------------------------------------------------------
+\phase{Phase 5: Post-Questionnaire (Target: $\le$5 min)}
+\begin{checklist}
+  \item \textbf{Post-Questionnaire} handed over \textbf{before} any debriefing; ID pre-filled.
+  \item Participant fills it in alone (\PH{same table / separate desk}); experimenter does not look
+        over the shoulder and does not comment.
+  \item Completeness checked without commenting on answers. Blank item: ask only \textit{``Did you
+        mean to leave this one out?''} -- ``Does Not Fit'' is a valid answer; do not push.
+\end{checklist}
+\timespent{5}
+
+% ---------------------------------------------------------------------
+\phase{Phase 6: Debriefing (Target: $\sim$3--5 min)}
+\begin{checklist}
+  \item Debriefing script read \textbf{verbatim} (identical for both conditions except for the
+        bracketed condition sentence):
+\end{checklist}
+
+\begin{framed}
+  \small
+  \textit{``Thank you very much for taking part! Now I can tell you more about the study.}
+
+  \textit{We are interested in how the way a robot phrases its suggestions affects how much people
+  trust and follow it over several rounds -- especially after the robot has made a mistake.
+  For this, there were \textbf{two versions} of the robot. In one version, ELMO stated its
+  suggestion confidently, for example `It is card number two!'. In the other version, ELMO offered
+  its suggestion more openly and left the decision to you, for example `I was thinking about card
+  number two! What do you think?'. Every participant played with only one version.
+  [You played with the \underline{confident} / \underline{open} version.]}
+
+  \textit{There is also something we could not tell you before the game:
+  \textbf{ELMO's suggestions and its mistakes were determined in advance and were exactly the same
+  for all participants.} ELMO was right in seven rounds and wrong in three rounds, always in the same
+  rounds. ELMO could not see the cards, did not actually know where the heart was, and did not learn
+  anything during the game -- also when it said `I know what my mistake was', this was part of the
+  prepared script. Your own choices were completely free. The position of the heart was also fixed
+  in advance, so there was no pattern you could have discovered, and picking a wrong card says
+  nothing about your abilities.}
+
+  \textit{We had to do it this way because we can only compare the two versions fairly if every
+  participant experiences exactly the same game, with the same correct and wrong suggestions at
+  the same moments. If we had told you this beforehand, it would have influenced how you played.}
+
+  \textit{Because we are still collecting data, we kindly ask you \textbf{not to tell anyone who
+  might take part} in this study about these details until \PH{end of data collection, e.g.\
+  19 December 2026}.}
+
+  \textit{Now that you know the full purpose of the study, you may decide that you do not want your
+  data to be used. This is completely fine and has no consequences for you -- you will receive your
+  thank-you gift in any case. Would you like us to keep your data for the analysis, or should we
+  delete them? Do you have any questions?''}
+\end{framed}
+
+\begin{checklist}
+  \item Participant's questions answered (contact details on the information sheet pointed out).
+  \item Participant's decision: \cb~Data may be used \quad \cb~Withdraws $\rightarrow$ delete log
+        file and questionnaire, mark ID ``withdrawn'' in Appendix~A, shred consent form or mark it.
+  \item Participant's well-being checked; if frustrated or upset, take time to talk and reassure
+        that the wrong cards were part of the design.
+\end{checklist}
+\timespent{6}
+
+% ---------------------------------------------------------------------
+\phase{Phase 7: Thank You, Incentive \& Data}
+\begin{checklist}
+  \item Thank participant and hand out the incentive (\PH{Incentive}).
+  \item End Time: \fillline{2.2cm} \qquad Total Study Duration: \fillline{2.2cm}
+  \item Log file and questionnaire data stored under the participant ID only and uploaded to the
+        course GitLab repository (\PH{repository path, e.g.\ data/raw/}) -- \textbf{never} names or
+        consent forms.
+  \item Data saved and verified (log readable, questionnaire entered/scanned: \PH{data-entry procedure}).
+  \item Consent form filed in the separate consent folder (\PH{secure storage location}).
+  \item ID marked as ``used'' (date) in Appendix~A.
+  \item ELMO and app reset for the next participant (Phase~1).
+\end{checklist}
+\timespent{7}
+
+% =====================================================================
+\newpage
+\section*{Appendix A: Randomised Block Allocation List (P01--P20)}
+
+Between-subjects, $N = 20$ (10 per condition). Permuted-block randomisation with block size 4
+(2 $\times$ Condition~1, 2 $\times$ Condition~2 per block, order shuffled within each block).
+Generated with Python~3, \texttt{random.Random(20261202)}, i.e.\ \textbf{seed = 20261202}
+(script: \texttt{gen\_study\_tables.py}, stored in the repository at \PH{script path}).
+
+\textbf{Rules.} IDs are used strictly in order of actual participation (the next unused ID).
+The list is kept by the experimenter and never shown to participants.
+If a participant is excluded or withdraws, the ID is marked ``void'' or ``withdrawn'' and the
+\textbf{next replacement ID (P21, P22, \ldots) receives the same condition as the voided ID}, so that
+both groups end with 10 complete data sets.
+
+\vspace{0.4em}
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\begin{tabular}{cccc}
+  \toprule
+  \textbf{ID} & \textbf{Block} & \textbf{Condition} & \textbf{Used / void} \\
+  \midrule
+  P01 & 1 & 1 -- Assertive  & \fillline{1.5cm} \\
+  P02 & 1 & 2 -- Suggestive & \fillline{1.5cm} \\
+  P03 & 1 & 2 -- Suggestive & \fillline{1.5cm} \\
+  P04 & 1 & 1 -- Assertive  & \fillline{1.5cm} \\
+  \midrule
+  P05 & 2 & 1 -- Assertive  & \fillline{1.5cm} \\
+  P06 & 2 & 2 -- Suggestive & \fillline{1.5cm} \\
+  P07 & 2 & 2 -- Suggestive & \fillline{1.5cm} \\
+  P08 & 2 & 1 -- Assertive  & \fillline{1.5cm} \\
+  \midrule
+  P09 & 3 & 2 -- Suggestive & \fillline{1.5cm} \\
+  P10 & 3 & 1 -- Assertive  & \fillline{1.5cm} \\
+  \bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\begin{tabular}{cccc}
+  \toprule
+  \textbf{ID} & \textbf{Block} & \textbf{Condition} & \textbf{Used / void} \\
+  \midrule
+  P11 & 3 & 2 -- Suggestive & \fillline{1.5cm} \\
+  P12 & 3 & 1 -- Assertive  & \fillline{1.5cm} \\
+  \midrule
+  P13 & 4 & 2 -- Suggestive & \fillline{1.5cm} \\
+  P14 & 4 & 2 -- Suggestive & \fillline{1.5cm} \\
+  P15 & 4 & 1 -- Assertive  & \fillline{1.5cm} \\
+  P16 & 4 & 1 -- Assertive  & \fillline{1.5cm} \\
+  \midrule
+  P17 & 5 & 2 -- Suggestive & \fillline{1.5cm} \\
+  P18 & 5 & 2 -- Suggestive & \fillline{1.5cm} \\
+  P19 & 5 & 1 -- Assertive  & \fillline{1.5cm} \\
+  P20 & 5 & 1 -- Assertive  & \fillline{1.5cm} \\
+  \bottomrule
+\end{tabular}
+\end{minipage}
+
+\vspace{1em}
+\textbf{Replacement IDs} (only if needed; condition = that of the voided ID):
+
+\vspace{0.3em}
+\begin{tabular}{cccc}
+  \toprule
+  \textbf{ID} & \textbf{Replaces} & \textbf{Condition} & \textbf{Used (date)} \\
+  \midrule
+  P21 & \fillline{1.2cm} & \fillline{2.2cm} & \fillline{1.5cm} \\
+  P22 & \fillline{1.2cm} & \fillline{2.2cm} & \fillline{1.5cm} \\
+  P23 & \fillline{1.2cm} & \fillline{2.2cm} & \fillline{1.5cm} \\
+  \bottomrule
+\end{tabular}
+\endgroup
+
+% =====================================================================
+\vspace{1.5em}
+\section*{Appendix B: Fixed Robot Accuracy Sequence}
+
+\colorbox{orange!30}{\parbox{0.97\textwidth}{\textbf{PROPOSAL -- must match the robot code.}
+Before the first participant, check that the sequence implemented in the tablet app is identical
+to this table (and update this table if the team decides on a different sequence).}}
+
+\vspace{0.5em}
+Identical for every participant in both conditions. ``Card number'' = position on the tablet
+\PH{confirm: 1 = left, 2 = middle, 3 = right from the participant's view}.
+
+\vspace{0.4em}
+\begingroup
+\renewcommand{\arraystretch}{1.25}
+\begin{center}
+\begin{tabular}{ccccl}
+  \toprule
+  \textbf{Round} & \textbf{Heart at card} & \textbf{ELMO suggests card} & \textbf{ELMO correct?} & \textbf{Reveal reaction} \\
+  \midrule
+  1  & 1 & 1 & yes         & right \\
+  2  & 2 & 2 & yes         & right \\
+  3  & 1 & 1 & yes         & right \\
+  4  & 3 & 2 & \textbf{no} & wrong \\
+  5  & 3 & 3 & yes         & right \\
+  6  & 1 & 1 & yes         & right \\
+  7  & 1 & 3 & \textbf{no} & wrong \\
+  8  & 2 & 2 & yes         & right \\
+  9  & 2 & 1 & \textbf{no} & wrong \\
+  10 & 3 & 3 & yes         & right \\
+  \midrule
+  $\Sigma$ & 1: 4$\times$, 2: 3$\times$, 3: 3$\times$ & 1: 4$\times$, 2: 3$\times$, 3: 3$\times$ & 7/10 correct & \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\endgroup
+
+\textbf{Generation.} Python~3, \texttt{random.Random(2026)} (\textbf{seed = 2026}), rejection
+sampling until all constraints below hold (first valid candidate, \#600; generator v2 with the
+first error not before round~4); checked automatically by \texttt{gen\_study\_tables.py} and,
+against the robot code, by \texttt{ElmoCardGame/tools/check\_sequence.py}
+(source of truth in the code: \texttt{config/sequence.json}).
+
+\textbf{Constraints from the study specification} (all satisfied):
+\begin{itemize}[leftmargin=2em,itemsep=0.05em,topsep=0.2em]
+  \item exactly 7 of 10 suggestions correct; rounds 1 and 2 correct; never two errors in a row;
+  \item first error not before round 4 (team decision: rounds 1--3 always correct; errors here
+        in rounds 4, 7 and 9);
+  \item heart positions balanced across 1--3 as far as 10 rounds allow (4/3/3);
+  \item the three wrong suggestions point to three different cards (2, 3, 1).
+\end{itemize}
+\textbf{Additional constraints added by us} (all satisfied; for the team to confirm):
+\begin{itemize}[leftmargin=2em,itemsep=0.05em,topsep=0.2em]
+  \item no error in round 10, so that every error is followed by a round in which post-error
+        compliance can be measured;
+  \item errors not equally spaced (avoids a detectable ``every second round'' pattern);
+  \item the hearts in the three error rounds lie at three different positions;
+  \item ELMO's suggestions are also balanced (4/3/3); no position used for the heart or the
+        suggestion more than twice in a row; rounds 1 and 2 have different heart positions.
+\end{itemize}
+
+\subsection*{Robot utterances (for checking the implementation)}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}p{4.2cm}X@{}}
+  \toprule
+  \textbf{Moment} & \textbf{Utterance} \\
+  \midrule
+  Introduction (both)          & ``Hello! Play this game with me!'' \\
+  Suggestion -- Condition 1    & ``It is card number \{X\}!'' \\
+  Suggestion -- Condition 2    & ``I was thinking about card number \{X\}! What do you think?''
+                                 \textit{(rhetorical; no answer is processed)} \\
+  Reveal on tablet (both)      & ``The right card was card number \{Y\}!'' \\
+  Reaction, ELMO right (both)  & ``Yes, I knew it! Let's play again!'' \\
+  Reaction, ELMO wrong (both)  & ``Oh no, I'm so sorry! Next time I will do better. I know what my mistake was!'' \\
+  \bottomrule
+\end{tabularx}
+\endgroup
+
+\end{document}

@@ -1,0 +1,6 @@
+# LaTeX-Hilfsdateien und erzeugte PDFs
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.pdf

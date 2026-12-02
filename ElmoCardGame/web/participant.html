@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>Card Game</title>
+<style>
+  :root {
+    --bg1: #18233f; --bg2: #0d1428; --ink: #f4f6ff; --muted: #a9b3d6;
+    --card-back1: #4b5fd6; --card-back2: #7a4fd0; --card-front: #fbf7ef;
+    --heart: #e8344e; --chosen: #ffd23f; --glow: rgba(255, 255, 255, .85);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden; position: fixed; inset: 0; width: 100%;
+    background: radial-gradient(ellipse at 50% 30%, var(--bg1), var(--bg2));
+    color: var(--ink); font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+    touch-action: none; overscroll-behavior: none; -webkit-text-size-adjust: 100%;
+  }
+  #app { position: absolute; inset: 0; display: flex; flex-direction: column;
+         padding: max(2vh, env(safe-area-inset-top)) 3vw max(2vh, env(safe-area-inset-bottom)); }
+  #top { display: flex; justify-content: space-between; align-items: center; font-size: 3.2vh;
+         color: var(--muted); min-height: 6vh; }
+  #score { color: var(--ink); font-weight: 600; display: flex; align-items: center; gap: .5em; }
+  #score svg { height: 1.1em; width: 1.1em; }
+  #table { flex: 1; display: flex; justify-content: center; align-items: center; gap: 4vw; }
+  .slot { display: flex; flex-direction: column; align-items: center; gap: 2.2vh; }
+  .card { width: min(24vw, 40vh); height: min(34vw, 56vh); perspective: 1400px; position: relative;
+          border: none; background: none; padding: 0; touch-action: manipulation; cursor: pointer; }
+  .inner { position: absolute; inset: 0; transition: transform .6s ease; transform-style: preserve-3d; }
+  .card.flipped .inner { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; border-radius: 2.2vh; backface-visibility: hidden;
+          -webkit-backface-visibility: hidden; display: flex; align-items: center; justify-content: center;
+          box-shadow: 0 1.2vh 3vh rgba(0,0,0,.45); }
+  .back { background:
+            repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 1.4vh, transparent 1.4vh 2.8vh),
+            linear-gradient(160deg, var(--card-back1), var(--card-back2));
+          border: .7vh solid rgba(255,255,255,.85); }
+  .back .num { font-size: 15vh; font-weight: 800; color: rgba(255,255,255,.95);
+               text-shadow: 0 .5vh 1.5vh rgba(0,0,0,.35); }
+  .front { background: var(--card-front); transform: rotateY(180deg); border: .7vh solid #e7dcc7; }
+  .front svg { width: 60%; height: 60%; }
+  .front .empty { font-size: 6vh; color: #c9bda6; }
+  .label { font-size: 5.5vh; font-weight: 800; width: 9vh; height: 9vh; border-radius: 50%;
+           display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.12);
+           border: .4vh solid rgba(255,255,255,.35); }
+  /* locked vs. unlocked: identical in both conditions */
+  .locked .card { opacity: .55; filter: saturate(.55); pointer-events: none; }
+  .locked.revealed .card { opacity: 1; filter: none; }
+  .unlocked .card .back { box-shadow: 0 0 0 .5vh var(--glow), 0 1.2vh 3vh rgba(0,0,0,.45); }
+  .card { transition: opacity .25s, filter .25s, transform .25s; }
+  .card.chosen { transform: translateY(-2.5vh); opacity: 1 !important; filter: none !important; }
+  .card.chosen .face { box-shadow: 0 0 0 1vh var(--chosen), 0 1.6vh 3.5vh rgba(0,0,0,.5); }
+  .slot.chosen .label { background: var(--chosen); color: #222; border-color: var(--chosen); }
+  #bottom { min-height: 13vh; display: flex; align-items: center; justify-content: center; text-align: center;
+            font-size: 5vh; font-weight: 700; }
+  #overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+             background: rgba(8,12,26,.92); font-size: 5vh; text-align: center; padding: 5vw; z-index: 5; }
+  #overlay.show { display: flex; }
+  #rotate { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+            background: #0d1428; font-size: 4vh; text-align: center; padding: 8vw; z-index: 10; }
+  @media (orientation: portrait) { #rotate { display: flex; } }
+  #net { position: absolute; right: 1vw; bottom: 1vh; width: 1.2vh; height: 1.2vh; border-radius: 50%;
+         background: transparent; }
+  #net.bad { background: #d33; }
+</style>
+</head>
+<body>
+<div id="app" class="locked">
+  <div id="top"><div id="round"></div>
+    <div id="score"><svg viewBox="0 0 32 29"><path fill="#e8344e" d="M16 29 2.6 15.7A8.3 8.3 0 0 1 16 4.6a8.3 8.3 0 0 1 13.4 11.1z"/></svg><span id="scoretext"></span></div>
+  </div>
+  <div id="table"></div>
+  <div id="bottom"></div>
+</div>
+<div id="overlay"></div>
+<div id="rotate">Please turn the iPad to landscape.</div>
+<div id="net"></div>
+
+<script>
+(function () {
+  "use strict";
+  var HEART = '<svg viewBox="0 0 32 29"><path fill="#e8344e" d="M16 29 2.6 15.7A8.3 8.3 0 0 1 16 4.6a8.3 8.3 0 0 1 13.4 11.1z"/>' +
+              '<ellipse cx="9.5" cy="10" rx="3" ry="2" fill="#fff" opacity=".55" transform="rotate(-35 9.5 10)"/></svg>';
+  var app = document.getElementById("app"), table = document.getElementById("table");
+  var overlay = document.getElementById("overlay"), net = document.getElementById("net");
+  var cards = [], slots = [];
+  var st = null, pollMs = 150, fails = 0;
+  var unlockAt = null, unlockSeqSeen = -1, tappedKey = null;
+
+  // ---- build three cards (1 = left, 2 = middle, 3 = right)
+  for (var i = 1; i <= 3; i++) {
+    var slot = document.createElement("div"); slot.className = "slot";
+    var c = document.createElement("button"); c.className = "card"; c.setAttribute("data-card", i);
+    c.innerHTML = '<div class="inner"><div class="face back"><span class="num">' + i + '</span></div>' +
+                  '<div class="face front"></div></div>';
+    var lab = document.createElement("div"); lab.className = "label"; lab.textContent = i;
+    slot.appendChild(c); slot.appendChild(lab); table.appendChild(slot);
+    cards.push(c); slots.push(slot);
+    c.addEventListener("click", onCardClick);
+  }
+
+  // ---- no zoom / scroll / long-press menus
+  ["gesturestart", "gesturechange", "gestureend", "dblclick", "contextmenu"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false });
+  });
+  document.addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
+  var lastTouchEnd = 0;
+  document.addEventListener("touchend", function (e) {
+    var now = Date.now(); if (now - lastTouchEnd < 350) { e.preventDefault(); } lastTouchEnd = now;
+  }, { passive: false });
+
+  // keep the screen awake where supported (Safari 16.4+); also set Auto-Lock = Never on the iPad
+  function wake() { try { if (navigator.wakeLock) { navigator.wakeLock.request("screen").catch(function () {}); } } catch (e) {} }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) wake(); });
+  wake();
+
+  function onCardClick(e) {
+    var card = parseInt(this.getAttribute("data-card"), 10);
+    var t = performance.now();
+    if (!st || st.phase !== "await_tap" || st.cards_locked) {
+      // report early / locked taps so they are logged (server ignores them)
+      post("/api/tap", { session_id: st && st.session_id, round: st && st.round, card: card, client_decision_ms: null });
+      return;
+    }
+    var key = st.session_id + "#" + st.round;
+    if (tappedKey === key) return;               // double tap protection (client side)
+    tappedKey = key;
+    var ms = unlockAt !== null ? Math.round(t - unlockAt) : null;
+    app.className = "locked";
+    slots[card - 1].classList.add("chosen"); cards[card - 1].classList.add("chosen");
+    post("/api/tap", { session_id: st.session_id, round: st.round, card: card, client_decision_ms: ms });
+  }
+
+  function post(url, data) {
+    return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(data), cache: "no-store" }).catch(function () {});
+  }
+
+  function render(s) {
+    var prev = st; st = s;
+    var newRound = !prev || prev.session_id !== s.session_id || prev.round !== s.round;
+    document.getElementById("round").textContent = s.round_text || "";
+    document.getElementById("scoretext").textContent = s.score_text || "";
+    document.getElementById("score").style.visibility = s.score_text ? "visible" : "hidden";
+
+    var showOverlay = s.phase === "idle" || s.phase === "ready" || s.phase === "end" ||
+                      s.phase === "aborted" || s.phase === "error" || s.paused;
+    overlay.textContent = s.message || "";
+    overlay.className = showOverlay && s.message ? "show" : "";
+
+    var unlocked = s.phase === "await_tap" && !s.cards_locked;
+    app.className = unlocked ? "unlocked" : (s.heart ? "locked revealed" : "locked");
+    if (unlocked && s.unlock_seq !== unlockSeqSeen) {
+      unlockSeqSeen = s.unlock_seq;
+      requestAnimationFrame(function () { unlockAt = performance.now(); });
+    }
+
+    for (var i = 0; i < 3; i++) {
+      var n = i + 1, front = cards[i].querySelector(".front");
+      var revealed = !!s.heart;
+      if (newRound) { cards[i].classList.remove("chosen"); slots[i].classList.remove("chosen"); }
+      if (s.chosen_card === n) { cards[i].classList.add("chosen"); slots[i].classList.add("chosen"); }
+      if (revealed) {
+        var html = s.heart === n ? HEART : '<span class="empty">&ndash;</span>';
+        if (front.getAttribute("data-html") !== html) { front.innerHTML = html; front.setAttribute("data-html", html); }
+        cards[i].classList.add("flipped");
+      } else {
+        cards[i].classList.remove("flipped");
+        if (front.getAttribute("data-html")) { setTimeout((function (f) { return function () {
+          if (!st.heart) { f.innerHTML = ""; f.removeAttribute("data-html"); } }; })(front), 650); }
+      }
+    }
+    var bottom = s.reveal_text || s.prompt_text || "";
+    document.getElementById("bottom").textContent = (s.phase === "end") ? "" : bottom;
+  }
+
+  function poll() {
+    fetch("/api/state", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) {
+      fails = 0; net.className = ""; pollMs = s.poll_ms || 150; render(s);
+    }).catch(function () {
+      fails++; if (fails > 10) net.className = "bad";
+    }).then(function () { setTimeout(poll, pollMs); });
+  }
+  poll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+% =====================================================================
+%  Participant Information & Informed Consent
+%  HRI course project (IST, SRHRI 2026/2027)
+%  Standalone document, compiles with pdflatex (e.g. Overleaf).
+%  Yellow boxes = placeholders that still have to be filled in.
+%
+%  NOTE: Participant-facing. Do NOT mention the two suggestion styles,
+%  the scripted accuracy sequence, or "trust" as the research focus.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\thepage}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\linespread{1.1}
+
+% ---- helpers --------------------------------------------------------
+\newcommand{\PH}[1]{\colorbox{yellow}{[#1]}}          % placeholder
+\newcommand{\cb}{$\square$}                            % check box
+\newcommand{\fillline}[1]{\rule[-0.1ex]{#1}{0.4pt}}   % blank line
+\newcommand{\StudyTitle}{Making Decisions Together with a Social Robot in a Card Game}
+\newcommand{\sect}[1]{\par\vspace{0.8em}{\large\bfseries #1}\par\vspace{0.1em}}
+
+\newcommand{\InstHeader}{%
+  \begin{center}
+    {\large\textsc{T\'ecnico Lisboa -- Instituto Superior T\'ecnico, Universidade de Lisboa}}\\[0.3em]
+    \textsc{Social Robotics and Human-Robot Interaction 2026/2027}
+  \end{center}}
+
+\begin{document}
+
+% =====================================================================
+%  PART A -- PARTICIPANT INFORMATION
+% =====================================================================
+\InstHeader
+\vspace{-0.6em}
+\begin{center}
+  {\LARGE\bfseries Participant Information}\\[0.5em]
+  {\Large \StudyTitle}
+\end{center}
+
+\vspace{1em}
+{\bfseries Dear Participant,}
+
+We would like to express our gratitude for your willingness to take part in our study, titled
+``\StudyTitle''. This document is intended to guide you through the intent and the procedures of
+this study. Please read it carefully before signing your consent to participate.
+Feel free to ask at any time should you have any questions or require any clarification.
+
+\sect{General Information about the Study}
+Robots are increasingly designed to work together with people -- for example, to help with
+everyday decisions, at home, at work or in public spaces. To design such robots well, it is
+important to understand how people experience making decisions together with a robot.
+
+This study is carried out by a group of students as part of the course project in
+``Social Robotics and Human-Robot Interaction'' at Instituto Superior T\'ecnico (IST),
+Universidade de Lisboa, supervised by the course lecturers.
+
+\sect{Purpose of this Study}
+The purpose of this study is to learn \textbf{how people make decisions together with a social
+robot in a simple card game}. The results will be used for the project report and the
+project presentation of this course. They are not used for any commercial purpose.
+
+Please note: \textbf{some details of the study can only be explained after the session}, because
+knowing them in advance could influence how you play. This does not involve anything harmful or
+unpleasant. We will explain all details to you at the end of your session, and you can ask any
+questions you have at that point.
+
+\sect{Who Can Participate}
+You can take part if you are at least 18 years old, understand spoken English well enough to
+follow instructions, have normal or corrected-to-normal vision and hearing, are not a member of
+the project group (and do not know how this study is designed), and have not taken part in this
+study before. A short screening form checks these points.
+
+\sect{Procedures Involved in this Study}
+The study takes place in the Social Robotics Lab, Pavilh\~ao de Inform\'atica I, Lab~0,
+2nd floor, IST Alameda campus. The session consists of the following steps:
+
+\begin{enumerate}[leftmargin=*,itemsep=0.3em]
+  \item \textbf{Information and consent.} You read this document, can ask questions, and -- if you
+        agree -- sign the consent form. You then fill in a short screening form
+        (age, gender, field of study, prior experience with robots).
+  \item \textbf{Instruction.} The experimenter explains the card game to you.
+  \item \textbf{Card game with the robot.} A tablet shows three face-down cards; one of them hides a
+        heart. You choose a card by tapping on it. The robot ELMO plays the game with you and talks
+        to you during the game. You play 10 rounds.
+  \item \textbf{Questionnaire.} You fill in a short questionnaire about your impression of the robot
+        and the game (about 5 minutes).
+  \item \textbf{Final explanation.} The experimenter explains the remaining details of the study and
+        answers your questions.
+\end{enumerate}
+
+\textbf{The following equipment will be used:}
+
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.2cm}X@{}}
+  ELMO (IDMind) & A small table-top social robot with a screen as its face (showing eyes), a head
+                  that can turn and tilt, and a speaker. ELMO speaks with a synthetic voice. It does
+                  not move around and does not touch you. \\
+  Tablet        & Shows the three cards. You choose a card by tapping on it. The tablet application
+                  records your choices and the time you take to choose. \\
+  Questionnaires & Paper forms for the screening and the questionnaire after the game. \\
+\end{tabularx}
+\renewcommand{\arraystretch}{1.0}
+
+\sect{Time Commitment}
+One session takes approximately \textbf{20--25 minutes}. This includes information and consent,
+the screening, the instruction, the card game itself (about 5--8 minutes), the questionnaire,
+and the final explanation.
+
+\sect{Data Collected}
+The following data will be collected:
+\begin{itemize}[leftmargin=*,itemsep=0.1em]
+  \item Demographic data: age, gender, field of study or occupation, prior experience with robots.
+  \item Game logs from the tablet: which card you chose in each round, whether it was the right
+        card, the time you took to choose, and your score.
+  \item Your answers to the questionnaire after the game.
+\end{itemize}
+\textbf{No video or audio recordings are made, and no photographs are taken.} Your name and
+signature appear only on the consent form.
+
+\sect{Data Protection and Confidentiality}
+\begin{itemize}[leftmargin=*,itemsep=0.2em]
+  \item \textbf{Pseudonymisation:} You receive a participant ID (e.g.\ ``P07''). All study data
+        (screening form, game logs, questionnaire) are stored only under this ID, never under
+        your name.
+  \item \textbf{Consent forms are stored separately:} This consent form is the only document that
+        links your name to your ID. It is kept separately from the study data in a secure place
+        by the project group (\PH{storage location}) and is \textbf{not} uploaded to the repository.
+        It will be destroyed on \PH{date, e.g.\ after the course has been graded}.
+  \item \textbf{Storage:} The pseudonymised data are stored in the course's GitLab repository at
+        IST (gitlab.rnl.tecnico.ulisboa.pt), which is accessible only to the members of the project
+        group and the course lecturers. The data will be kept until \PH{retention period / deletion date}.
+  \item \textbf{Reporting:} Results are reported only in summarised form (e.g.\ group averages).
+        Short answers to open questions may be quoted in the report without any information that
+        could identify you, only if you agree to this below.
+\end{itemize}
+
+\sect{Voluntary Participation and Withdrawal}
+Your participation is entirely voluntary. You can refuse or revoke your consent at any time --
+before, during or after the session -- \textbf{without giving reasons and without any
+disadvantage}. If you stop or withdraw, all data recorded from you will be deleted and excluded
+from the analysis. You will receive the incentive in any case.
+After the session you can request deletion by contacting one of the persons listed below and
+stating your participant ID or your name, until \PH{deadline for withdrawal, e.g.\ 20 December 2026}.
+After this date, the link between your name and your ID is destroyed; the data are then
+anonymous and can no longer be assigned to you.
+
+\sect{Risk Assessment}
+\begin{enumerate}[leftmargin=*,itemsep=0.2em]
+  \item \textbf{Minimal risk:} The study involves no physical effort and no more risk than playing
+        a simple game on a tablet. The robot is small, stays on the table and does not touch you.
+  \item \textbf{Mild frustration:} Like in any guessing game, you will sometimes pick a wrong card,
+        which may be mildly frustrating. You can take a break or stop at any time.
+\end{enumerate}
+
+\sect{Incentive}
+As a small thank-you for your time, you will receive \PH{Incentive, e.g.\ sweets}.
+
+\sect{Further Information}
+If you have any further questions about the study, please contact the responsible students or
+the course lecturers.
+
+\vspace{0.5em}
+\begin{minipage}[t]{0.48\textwidth}
+  \textbf{Edwin \"{O}stlund}\\
+  Student, Social Robotics and HRI\\
+  Instituto Superior T\'ecnico\\
+  Email: \texttt{edwin.ostlund@tecnico.ulisboa.pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \textbf{Hernani Correia}\\
+  Student, Social Robotics and HRI\\
+  Instituto Superior T\'ecnico\\
+  Email: \texttt{hernani.correia@tecnico.ulisboa.pt}
+\end{minipage}
+
+\vspace{1.2em}
+\begin{minipage}[t]{0.48\textwidth}
+  \textbf{Maya Aul}\\
+  Student, Social Robotics and HRI\\
+  Instituto Superior T\'ecnico\\
+  Email: \texttt{maya.aul@tecnico.ulisboa.pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \textbf{Prof.\ Ana Paiva \& Prof.\ Joana Campos}\\
+  Course lecturers, Social Robotics and HRI\\
+  Instituto Superior T\'ecnico\\
+  Email: \PH{Lecturer email}
+\end{minipage}
+
+\vspace{1.2em}
+For questions or concerns about your rights as a participant or about data protection, you can
+also contact the T\'ECNICO Ethics Office / data protection contact: \PH{Ethics Office / DPO contact}.
+
+% =====================================================================
+%  PART B -- INFORMED CONSENT
+% =====================================================================
+\newpage
+\InstHeader
+\vspace{-0.6em}
+\begin{center}
+  {\LARGE\bfseries Declaration of Informed Consent}\\[0.5em]
+  {\Large \StudyTitle}
+\end{center}
+
+\vspace{0.6em}
+\textbf{Participant ID:} \fillline{3.2cm}
+
+Please read the following statements and tick each box to confirm.
+
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}p{0.6cm}X@{}}
+  \cb & I have read and understood the participant information for this study. I had the
+        opportunity to ask questions, and my questions were answered to my satisfaction. \\
+  \cb & I understand that some details of the study can only be explained after the session, and
+        that I will receive a full explanation at the end of my session. \\
+  \cb & I am at least 18 years old. \\
+  \cb & I understand that my participation is voluntary and that I can withdraw at any time without
+        giving reasons and without any disadvantage. If I withdraw, my data will be deleted
+        (possible until \PH{deadline for withdrawal}). \\
+  \cb & I agree that my demographic data, my choices and response times in the game, and my
+        questionnaire answers are recorded and stored under a pseudonymous participant ID in the
+        course's GitLab repository, as described in the participant information. \\
+  \cb & I understand that no video or audio recordings and no photographs are made. \\
+  \cb & I agree to take part in this study. \\
+\end{tabularx}
+\renewcommand{\arraystretch}{1.0}
+
+\vspace{0.4em}
+\textit{Optional:} I agree that my answers to the open questions may be quoted in the project
+report and presentation without any information that could identify me.
+\hfill \cb\ Yes \quad \cb\ No
+
+\vspace{2.2em}
+\textbf{Participant}
+
+\vspace{1.8em}
+\begin{tabular}{@{}p{7cm}@{\hspace{1cm}}p{6.5cm}@{}}
+  \fillline{7cm} & \fillline{6.5cm} \\
+  {\small Name (in block letters)} & {\small Place, date} \\[2.2em]
+  \fillline{7cm} & \\
+  {\small Signature} & \\
+\end{tabular}
+
+\vspace{2.2em}
+\textbf{Experimenter}
+
+{\small I have explained the study to the participant, answered all questions, and will give the
+participant a copy of the participant information (and, on request, of this form).}
+
+\vspace{1.8em}
+\begin{tabular}{@{}p{7cm}@{\hspace{1cm}}p{6.5cm}@{}}
+  \fillline{7cm} & \fillline{6.5cm} \\
+  {\small Name (in block letters)} & {\small Place, date} \\[2.2em]
+  \fillline{7cm} & \\
+  {\small Signature} & \\
+\end{tabular}
+
+\vfill
+{\small\textit{This consent form is stored separately from the study data and is not uploaded to
+the GitLab repository.}}
+
+\end{document}

@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+tools/piper_models/
+*.part
+*.tmp
+config/*.bak
+# Study data: copy logs/participants + logs/events.jsonl to the course GitLab DATA folder
+# deliberately (after withdrawal decisions), never commit test logs by accident.
+logs/

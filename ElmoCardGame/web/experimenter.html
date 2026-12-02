@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experimenter Panel</title>
+<style>
+  :root { --bg: #f4f5f8; --panel: #fff; --ink: #1d2433; --muted: #6b7489; --ok: #1f9d55; --bad: #d64545;
+          --warn: #b7791f; --accent: #3b5bdb; --line: #dde1ea; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         background: var(--bg); color: var(--ink); font-size: 15px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px;
+           background: #1d2433; color: #fff; }
+  header a { color: #c9d4ff; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 14px; max-width: 1200px; margin: auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 10px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  input[type=text], select { font-size: 16px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; }
+  button { font-size: 15px; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line);
+           background: #fff; cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.danger { background: var(--bad); color: #fff; border-color: var(--bad); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #aaa; margin-right: 6px; }
+  .dot.ok { background: var(--ok); } .dot.bad { background: var(--bad); }
+  .kv { display: grid; grid-template-columns: 160px 1fr; gap: 3px 10px; font-size: 14px; }
+  .kv div:nth-child(odd) { color: var(--muted); }
+  .cond { font-size: 13px; color: var(--muted); }
+  .msg { font-size: 14px; margin-top: 6px; min-height: 1.2em; }
+  .msg.err { color: var(--bad); } .msg.ok { color: var(--ok); }
+  ul.warn { margin: 0; padding-left: 18px; color: var(--warn); font-size: 13px; }
+  .big { font-size: 22px; font-weight: 700; }
+  .hidden { display: none; }
+  code { font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <div><strong>ELMO card game</strong> &middot; experimenter panel <span id="ver" class="cond"></span></div>
+  <div><a href="/calibration" target="_blank">Calibration page</a></div>
+</header>
+<main>
+  <section>
+    <h2>Robot</h2>
+    <div class="row"><span id="rdot" class="dot"></span><span id="rtext">&ndash;</span></div>
+    <div class="kv" id="rkv"></div>
+    <h2 style="margin-top:12px">Checks</h2>
+    <ul class="warn" id="warnings"></ul>
+  </section>
+
+  <section id="setup">
+    <h2>Participant</h2>
+    <div class="row">
+      <input type="text" id="pid" placeholder="e.g. P07 or TEST" autocomplete="off" size="10">
+      <button id="lookup">Look up</button>
+    </div>
+    <div id="lookupres" class="msg"></div>
+    <div id="replbox" class="row hidden">
+      Replaces voided ID: <input type="text" id="replaces" size="6" placeholder="P07">
+      <button id="register">Register replacement</button>
+    </div>
+    <div id="testbox" class="row hidden">
+      TEST condition: <select id="testcond"><option value="1">1</option><option value="2">2</option></select>
+      <span class="cond">(logged to logs/test/)</span>
+    </div>
+    <div id="rerunbox" class="row hidden">
+      <label><input type="checkbox" id="rerun"> Re-run this ID (old log is kept, new file gets a suffix)</label>
+    </div>
+    <div class="row"><button id="start" class="primary" disabled>Start session</button></div>
+    <div id="startmsg" class="msg"></div>
+  </section>
+
+  <section>
+    <h2>Session</h2>
+    <div class="kv" id="skv"><div>status</div><div>no session</div></div>
+  </section>
+
+  <section>
+    <h2>Controls (every use is logged)</h2>
+    <div class="row">
+      <button id="pause">Pause</button>
+      <button id="resume">Resume</button>
+      <button id="repeat">Repeat last utterance</button>
+      <button id="skip">Skip robot action</button>
+    </div>
+    <div class="row">
+      <input type="text" id="note" placeholder="anomaly note (e.g. participant spoke to robot)" size="40">
+      <button id="anomaly">Mark anomaly</button>
+    </div>
+    <div class="row">
+      <button id="end" class="danger">End session</button>
+      <button id="reset">Ready for next participant</button>
+    </div>
+    <div id="ctrlmsg" class="msg"></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var looked = null, state = null;
+
+  function api(url, data) {
+    return fetch(url, { method: data === undefined ? "GET" : "POST", cache: "no-store",
+                        headers: { "Content-Type": "application/json" },
+                        body: data === undefined ? undefined : JSON.stringify(data) })
+      .then(function (r) { return r.json(); });
+  }
+  function msg(el, text, ok) { el.textContent = text || ""; el.className = "msg " + (ok ? "ok" : "err"); }
+  function kv(el, pairs) {
+    el.innerHTML = "";
+    pairs.forEach(function (p) {
+      var a = document.createElement("div"); a.textContent = p[0];
+      var b = document.createElement("div"); b.textContent = (p[1] === null || p[1] === undefined) ? "–" : p[1];
+      el.appendChild(a); el.appendChild(b);
+    });
+  }
+
+  $("lookup").onclick = function () {
+    looked = null; $("start").disabled = true; msg($("startmsg"), "");
+    ["replbox", "testbox", "rerunbox"].forEach(function (b) { $(b).classList.add("hidden"); });
+    api("/api/exp/lookup", { participant_id: $("pid").value }).then(function (r) {
+      if (!r.ok) {
+        msg($("lookupres"), r.error, false);
+        if (/^P\d+$/i.test($("pid").value.trim())) $("replbox").classList.remove("hidden");
+        return;
+      }
+      looked = r; $("pid").value = r.participant_id;
+      if (r.is_test) {
+        $("testbox").classList.remove("hidden");
+        msg($("lookupres"), r.participant_id + ": TEST session (choose condition)", true);
+      } else {
+        msg($("lookupres"), r.participant_id + " → Condition " + r.condition + "  (" + r.source + ")", true);
+        if (r.existing_logs.length) {
+          $("rerunbox").classList.remove("hidden");
+          msg($("lookupres"), r.participant_id + " → Condition " + r.condition +
+              ". WARNING: log already exists: " + r.existing_logs.join(", "), false);
+        }
+      }
+      $("start").disabled = false;
+    });
+  };
+  $("pid").addEventListener("keydown", function (e) { if (e.key === "Enter") $("lookup").onclick(); });
+
+  $("register").onclick = function () {
+    api("/api/exp/register_replacement", { participant_id: $("pid").value, replaces: $("replaces").value })
+      .then(function (r) { if (!r.ok) return msg($("lookupres"), r.error, false); $("lookup").onclick(); });
+  };
+
+  $("start").onclick = function () {
+    if (!looked) return;
+    var cond = looked.is_test ? $("testcond").value : looked.condition;
+    if (!confirm("Start session for " + looked.participant_id + " (Condition " + cond + ")?")) return;
+    api("/api/exp/start", { participant_id: looked.participant_id, rerun: $("rerun").checked,
+                            test_condition: looked.is_test ? $("testcond").value : null })
+      .then(function (r) {
+        if (!r.ok) return msg($("startmsg"), r.error, false);
+        msg($("startmsg"), "Started. Log: " + r.csv, true); $("start").disabled = true; $("rerun").checked = false;
+      });
+  };
+
+  function ctrl(id, url, payload, confirmText) {
+    $(id).onclick = function () {
+      if (confirmText && !confirm(confirmText)) return;
+      api(url, payload ? payload() : {}).then(function (r) {
+        msg($("ctrlmsg"), r.ok ? id + ": done" : r.error, r.ok);
+      });
+    };
+  }
+  ctrl("pause", "/api/exp/pause");
+  ctrl("resume", "/api/exp/resume");
+  ctrl("repeat", "/api/exp/repeat");
+  ctrl("skip", "/api/exp/skip");
+  ctrl("anomaly", "/api/exp/anomaly", function () { var n = $("note").value; $("note").value = ""; return { note: n }; });
+  ctrl("end", "/api/exp/end", null, "End the session now? (cannot be resumed)");
+  ctrl("reset", "/api/exp/reset");
+
+  function render(s) {
+    state = s;
+    $("ver").textContent = "v" + s.app_version + " · sequence " + s.sequence_version + " (" + s.sequence_sha + ")" +
+                           (s.voice ? " · voice " + s.voice : "");
+    var r = s.robot;
+    $("rdot").className = "dot " + (r.connected ? "ok" : (r.connected === false ? "bad" : ""));
+    $("rtext").textContent = (r.connected ? "connected" : (r.connected === false ? "NOT reachable" : "checking…")) +
+                             " (" + r.mode + ")";
+    kv($("rkv"), [
+      ["battery", r.battery_percentage !== undefined && r.battery_percentage !== null ? r.battery_percentage + " %" : null],
+      ["volume", r.volume], ["pan / tilt (robot)", r.pan !== undefined && r.pan !== null ? r.pan + " / " + r.tilt : null],
+      ["torque pan / tilt", r.pan_torque === undefined ? null : r.pan_torque + " / " + r.tilt_torque],
+      ["look_around / blush", r.behaviour_look_around === undefined ? null : r.behaviour_look_around + " / " + r.behaviour_blush],
+      ["robot errors", r.error_count], ["last error", r.last_error],
+      ["missing on robot", r.missing_sounds === null ? "unknown (no list)" :
+          ((r.missing_sounds || []).concat(r.missing_images || []).join(", ") || "none")]
+    ]);
+    var w = $("warnings"); w.innerHTML = "";
+    (s.warnings.length ? s.warnings : ["all local checks passed"]).forEach(function (t) {
+      var li = document.createElement("li"); li.textContent = t; w.appendChild(li);
+    });
+    var ss = s.session;
+    if (!ss) { kv($("skv"), [["status", "no session"]]); }
+    else {
+      var cr = ss.current_row;
+      kv($("skv"), [
+        ["participant", ss.participant_id + (ss.is_test ? " (TEST)" : "")],
+        ["condition", "Condition " + ss.condition],
+        ["phase", ss.phase + (ss.paused ? "  [PAUSED]" : "") + (ss.speaking ? "  (speaking " + ss.speaking + ")" : "")],
+        ["round", ss.round + " / " + ss.total],
+        ["expected (App. B)", cr ? "suggests " + cr.suggested_card + ", heart " + cr.heart_pos +
+                               (cr.robot_correct ? " (right)" : " (WRONG)") : null],
+        ["chosen / time", cr && cr.chosen_card ? cr.chosen_card + " / " + cr.decision_time_ms + " ms" : null],
+        ["score", ss.score], ["rows written", ss.rows_written], ["log file", ss.csv_path],
+        ["ended", ss.end_reason]
+      ]);
+    }
+    var running = ss && ["end", "aborted", "error"].indexOf(ss.phase) < 0;
+    ["pause", "resume", "repeat", "skip", "end"].forEach(function (id) { $(id).disabled = !running; });
+    $("pause").disabled = !running || ss.paused; $("resume").disabled = !running || !ss.paused;
+    $("reset").disabled = !ss || running;
+    $("setup").style.opacity = running ? .5 : 1;
+    if (running) $("start").disabled = true;
+  }
+
+  function poll() {
+    api("/api/exp/state").then(render).catch(function () {
+      $("rtext").textContent = "SERVER NOT REACHABLE"; $("rdot").className = "dot bad";
+    }).then(function () { setTimeout(poll, 700); });
+  }
+  poll();
+})();
+</script>
+</body>
+</html>

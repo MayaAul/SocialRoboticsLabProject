@@ -1,0 +1,27 @@
+{
+  "_comment": "Robot settings. ALL ANGLES ARE PROVISIONAL until calibrated in the lab (experimenter panel -> Calibration page, which rewrites this file; a backup robot.json.bak is kept). Firmware (idmind-robotics/elmo-v2, middleware.py) clamps pan to [-40, 40] and tilt to [-15, 15]; we clamp to the stricter 'limits' below. Sign conventions (which pan direction is left) are unknown -> find out during calibration.",
+  "robot_ip": null,
+  "api_port": 8001,
+  "request_timeout_s": 2.0,
+  "status_poll_interval_s": 3.0,
+  "limits": {"pan_min": -35, "pan_max": 35, "tilt_min": -12, "tilt_max": 12},
+  "poses": {
+    "participant": {"pan": 0,   "tilt": 0},
+    "card1":       {"pan": 12,  "tilt": -10},
+    "card2":       {"pan": 0,   "tilt": -10},
+    "card3":       {"pan": -12, "tilt": -10}
+  },
+  "nod": {"tilt_delta": -8, "hold_s": 1.0, "repeat": 1},
+  "motion": {"max_step_deg": 5, "step_delay_s": 0.15, "settle_s": 1.0},
+  "volume": 70,
+  "audio_start_latency_s": 0.3,
+  "disable_behaviours_on_start": ["look_around", "blush"],
+  "screen": {"width": 960, "height": 540, "_note": "ELMO v2 face: 1080x1920 panel rotated to landscape (elmo-v2 setup.md + fix_monitor.sh) -> 16:9; the robot's page shows images with height:100% on black. Verify in the lab."},
+  "eyes": {
+    "idle": "cg_eyes_idle.gif",
+    "happy": "cg_eyes_happy.gif",
+    "sad": "cg_eyes_sad.gif",
+    "look_card": {"1": "cg_eyes_idle.gif", "2": "cg_eyes_idle.gif", "3": "cg_eyes_idle.gif"},
+    "_look_card_note": "Optional: use cg_eyes_look_left.gif / cg_eyes_look_right.gif while ELMO looks at a card (identical in both conditions). Decide after calibration which side is which."
+  }
+}

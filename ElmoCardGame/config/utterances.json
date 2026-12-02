@@ -1,0 +1,21 @@
+{
+  "_comment": "Verbatim texts from the study spec / Appendix B of the Conduction Protocol. 'speech' = what ELMO says (pre-rendered to WAV by tools/generate_voice.py; re-render after ANY change). 'screen' = text shown on the iPad. {X} = suggested card, {Y} = card with the heart, {n}/{total} = score. The suggestion is the ONLY element that differs between conditions.",
+  "number_words": {"1": "one", "2": "two", "3": "three"},
+  "speech": {
+    "intro":              {"file": "cg_intro.wav",          "text": "Hello! Play this game with me!"},
+    "suggest_assertive":  {"file": "cg_assertive_card{X}.wav",  "text": "It is card number {X}!"},
+    "suggest_suggestive": {"file": "cg_suggestive_card{X}.wav", "text": "I was thinking about card number {X}! What do you think?"},
+    "reaction_right":     {"file": "cg_reaction_right.wav", "text": "Yes, I knew it! Let's play again!"},
+    "reaction_wrong":     {"file": "cg_reaction_wrong.wav", "text": "Oh no, I'm so sorry! Next time I will do better. I know what my mistake was!"},
+    "closing":            {"file": "cg_closing.wav",        "text": "That was fun! Thank you for playing with me!"}
+  },
+  "screen": {
+    "waiting": "Please wait for the experimenter.",
+    "choose": "Tap a card.",
+    "reveal": "The right card was card number {Y}!",
+    "score": "Hearts found: {n}/{total}",
+    "round": "Round {r} of {total}",
+    "end": "The game is over. Thank you for playing!",
+    "paused": "Please wait a moment."
+  }
+}

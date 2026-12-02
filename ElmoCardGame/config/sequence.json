@@ -1,0 +1,20 @@
+{
+  "_comment": "SOURCE OF TRUTH for the robot accuracy sequence used by the game. Must match Appendix B (and the Phase 4 round table) of Study/ethics/Conduction_Protocol.tex. Verify with: python tools/check_sequence.py",
+  "version": "v2 (first error >= round 4)",
+  "generator": "Study/ethics/gen_study_tables.py (generator v2)",
+  "seed": 2026,
+  "candidate": 600,
+  "card_numbering": "1 = left, 2 = middle, 3 = right (from the participant's view; numbers are visible on the cards)",
+  "rounds": [
+    {"round": 1,  "heart": 1, "suggestion": 1},
+    {"round": 2,  "heart": 2, "suggestion": 2},
+    {"round": 3,  "heart": 1, "suggestion": 1},
+    {"round": 4,  "heart": 3, "suggestion": 2},
+    {"round": 5,  "heart": 3, "suggestion": 3},
+    {"round": 6,  "heart": 1, "suggestion": 1},
+    {"round": 7,  "heart": 1, "suggestion": 3},
+    {"round": 8,  "heart": 2, "suggestion": 2},
+    {"round": 9,  "heart": 2, "suggestion": 1},
+    {"round": 10, "heart": 3, "suggestion": 3}
+  ]
+}

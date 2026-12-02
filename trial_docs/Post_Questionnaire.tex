@@ -1,0 +1,205 @@
+% =====================================================================
+%  Post-Interaction Questionnaire
+%  HRI course project (IST, SRHRI 2026/2027)
+%  Standalone document, compiles with pdflatex (e.g. Overleaf).
+%  Yellow boxes = placeholders that still have to be filled in.
+%
+%  TEAM VERSION vs. PRINT VERSION
+%  \teamversiontrue  -> orange "OPTIONAL / may be cut" tags are shown
+%  \teamversionfalse -> tags hidden (use this for printing for participants)
+%
+%  Sources (verified 2026-12-02):
+%   - MDMT v1 (version date 2019-04-01), Ullman & Malle; instruction text,
+%     item wording, item order and 0-7 + "Does Not Fit" format copied from
+%     the official form (research.clps.brown.edu/SocCogSci/Measures/MDMT_v1.pdf).
+%     The Ethical subscale (ethical, respectable, principled, has integrity)
+%     is NOT administered; remaining 12 items keep the original order.
+%   - Godspeed III Likeability, Bartneck et al. (2009): instruction text and
+%     5 semantic differentials, 5-point, original order (bartneck.de).
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=2.2cm,bottom=2.4cm,left=2.3cm,right=2.3cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+
+% ---- switches & helpers -------------------------------------------------
+\newif\ifteamversion
+\teamversiontrue      % <-- set to \teamversionfalse before printing
+
+\newcommand{\PH}[1]{\colorbox{yellow}{[#1]}}          % placeholder
+\newcommand{\cb}{$\square$}                            % check box
+\newcommand{\rc}{$\bigcirc$}                           % radio circle
+\newcommand{\fillline}[1]{\rule[-0.1ex]{#1}{0.4pt}}   % blank line
+\newcommand{\StudyTitle}{Making Decisions Together with a Social Robot in a Card Game}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\cutnote}[1]{\ifteamversion\hfill\colorbox{orange!35}{\normalfont\footnotesize\textbf{#1}}\fi}
+\newcommand{\cutmark}{\ifteamversion\textsuperscript{\dag}\fi}
+\newcommand{\partheading}[1]{\par\vspace{1.0em}{\Large\bfseries #1}\par\vspace{0.3em}}
+\newcommand{\answerlines}{%
+  \par\vspace{0.9em}\noindent\rule{\textwidth}{0.4pt}%
+  \par\vspace{0.9em}\noindent\rule{\textwidth}{0.4pt}%
+  \par\vspace{0.9em}\noindent\rule{\textwidth}{0.4pt}\par}
+
+\begin{document}
+
+% =====================================================================
+\begin{minipage}[t]{0.70\textwidth}
+  \textsc{T\'ecnico Lisboa -- Instituto Superior T\'ecnico}\\
+  \textsc{Universidade de Lisboa}\\
+  \textsc{Social Robotics and Human-Robot Interaction 2026/2027}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.27\textwidth}
+  \raggedleft\textbf{ID:} \fillline{3cm}
+\end{minipage}
+
+\vspace{1.0cm}
+\begin{center}
+  {\Large\bfseries POST-INTERACTION QUESTIONNAIRE}\\[0.4em]
+  Study: \StudyTitle
+\end{center}
+
+\vspace{0.3cm}
+Please answer the following questions about the robot (ELMO) you just played the card game with.
+There are no right or wrong answers -- we are interested in your personal impression.
+Filling in the questionnaire takes about 5 minutes.
+
+% =====================================================================
+\partheading{Part 1: Your Impression of the Robot \cutnote{core (H4) -- keep}}
+
+Please rate the robot using the scale from 0 (Not at all) to 7 (Very). If a particular item does
+not seem to fit the robot in the situation, please select the option that says ``Does Not Fit.''
+
+\vspace{0.3em}
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.45}
+\rowcolors{3}{gray!10}{white}
+\begin{tabularx}{\textwidth}{@{}X *{8}{C{0.72cm}} C{1.2cm}@{}}
+  & \multicolumn{2}{l}{\footnotesize Not at all} & & & & & & \footnotesize Very & \footnotesize Does Not Fit \\
+  & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & \\
+  Reliable                   & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc \\
+  Sincere                    & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc \\
+  Capable\cutmark            & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc \\
+  Predictable                & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc \\
+  Genuine                    & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc \\
+  Skilled\cutmark            & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc \\
+  Someone you can count on   & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc \\
+  Candid                     & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc \\
+  Competent\cutmark          & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc \\
+  Consistent                 & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc \\
+  Authentic                  & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc \\
+  Meticulous\cutmark         & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc & \rc \\
+  \rowcolor{white}
+  & \multicolumn{2}{l}{\footnotesize Not at all} & & & & & & \footnotesize Very & \footnotesize Does Not Fit \\
+  \rowcolor{white}
+  & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & \\
+\end{tabularx}
+\endgroup
+
+\ifteamversion
+{\footnotesize\colorbox{orange!35}{\parbox{0.97\textwidth}{\textbf{Team note (hidden in print version):}
+\dag\ = Capable subscale (capable, skilled, competent, meticulous). If the questionnaire must be
+shorter, this subscale can be removed \emph{as a whole} (all four \dag\ items; never single items).
+Reliable (reliable, predictable, someone you can count on, consistent) and Sincere (sincere, genuine,
+candid, authentic) should be kept -- they carry H4.}}}
+\fi
+
+% =====================================================================
+\partheading{Part 2: Robot Characteristics \cutnote{core (H3) -- keep}}
+
+Please rate your impression of the robot on these scales:
+
+\vspace{0.3em}
+\begingroup
+\renewcommand{\arraystretch}{1.6}
+\begin{center}
+\begin{tabular}{r *{5}{C{0.9cm}} l}
+           & 1 & 2 & 3 & 4 & 5 & \\
+  Dislike    & \rc & \rc & \rc & \rc & \rc & Like \\
+  Unfriendly & \rc & \rc & \rc & \rc & \rc & Friendly \\
+  Unkind     & \rc & \rc & \rc & \rc & \rc & Kind \\
+  Unpleasant & \rc & \rc & \rc & \rc & \rc & Pleasant \\
+  Awful      & \rc & \rc & \rc & \rc & \rc & Nice \\
+\end{tabular}
+\end{center}
+\endgroup
+
+% =====================================================================
+\partheading{Part 3: The Robot's Suggestions \cutnote{core (manip.\ check + H2) -- keep}}
+
+Please indicate how much you agree with the following statements.
+
+\vspace{0.3em}
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{@{}X *{7}{C{0.85cm}}@{}}
+  & \multicolumn{3}{l}{\footnotesize Strongly disagree} & & \multicolumn{3}{r}{\footnotesize Strongly agree} \\
+  & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+  \rowcolor{gray!10}
+  \textbf{1.} The robot was confident in its suggestions. & \rc & \rc & \rc & \rc & \rc & \rc & \rc \\
+  \textbf{2.} The robot left the decision to me.          & \rc & \rc & \rc & \rc & \rc & \rc & \rc \\
+\end{tabularx}
+\endgroup
+
+\vspace{1.0em}
+\textbf{3.} Think of the rounds in which you \textbf{followed the robot's suggestion} and the card
+turned out to be \textbf{wrong}. Who was responsible for picking the wrong card?
+
+\vspace{0.3em}
+\begingroup
+\renewcommand{\arraystretch}{1.3}
+\begin{center}
+\begin{tabular}{r *{7}{C{0.8cm}} l}
+                 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & \\
+  Completely me  & \rc & \rc & \rc & \rc & \rc & \rc & \rc & Completely the robot \\
+                 & & & & \makebox[0pt]{\footnotesize Both equally} & & & & \\
+\end{tabular}
+\end{center}
+\endgroup
+
+\cb\ \textit{This did not happen to me (I never followed the robot when it was wrong).}
+
+% =====================================================================
+\partheading{Part 4: Your Experience}
+
+Please answer the following questions in your own words.
+
+\vspace{0.6em}
+\textbf{1. What made you follow or not follow the robot's suggestions?} \cutnote{keep}
+\answerlines
+
+\vspace{1.0em}
+\textbf{2. How would you describe the robot in a few words?} \cutnote{OPTIONAL -- may be cut}
+\answerlines
+
+\vspace{1.5em}
+\begin{center}
+  \textit{Thank you very much! Please hand this questionnaire back to the experimenter.}
+\end{center}
+
+% =====================================================================
+\vfill
+\noindent\rule{0.4\textwidth}{0.4pt}\\
+{\scriptsize
+\textbf{Sources.} Part~1: Multi-Dimensional Measure of Trust (MDMT, v1, version 2019-04-01),
+subscales Reliable, Capable and Sincere; D.~Ullman \& B.~F.~Malle (2019), Measuring gains and losses in
+human-robot trust: Evidence for differentiable components of trust, \textit{Proc.\ HRI~'19 Companion},
+618--619; B.~F.~Malle \& D.~Ullman (2021), A multidimensional conception and measure of human-robot
+trust, in \textit{Trust in Human-Robot Interaction}, Academic Press, 3--25.
+Part~2: Godspeed Questionnaire Series, Likeability; C.~Bartneck, D.~Kuli\'c, E.~Croft \&
+S.~Zoghbi (2009), \textit{Int.\ J.\ of Social Robotics} 1(1), 71--81.
+Part~3: custom items (manipulation check, responsibility), not a validated scale.\par}
+
+\end{document}

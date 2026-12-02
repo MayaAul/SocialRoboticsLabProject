@@ -1,0 +1,15 @@
+{
+  "_comment": "Timing of the fixed round flow (seconds). Identical for both conditions. time_scale < 1 is only used by the automated tests.",
+  "time_scale": 1.0,
+  "after_intro_s": 0.8,
+  "speech_end_margin_s": 0.4,
+  "acknowledge_extra_s": 0.3,
+  "reveal_hold_s": 1.0,
+  "score_display_s": 2.0,
+  "before_closing_s": 1.0,
+  "client_poll_interval_ms": 150,
+  "fallback_chars_per_s": 14.0,
+  "host": "0.0.0.0",
+  "port": 8080,
+  "log_dir": "logs"
+}

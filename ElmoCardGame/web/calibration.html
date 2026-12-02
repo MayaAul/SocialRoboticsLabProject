@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELMO Calibration</title>
+<style>
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         background: #f4f5f8; color: #1d2433; font-size: 15px; }
+  header { padding: 10px 18px; background: #1d2433; color: #fff; }
+  main { max-width: 1000px; margin: auto; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  section { background: #fff; border: 1px solid #dde1ea; border-radius: 8px; padding: 14px 16px; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: #6b7489; margin: 0 0 10px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  button { font-size: 14px; padding: 7px 12px; border-radius: 6px; border: 1px solid #dde1ea; background: #fff; cursor: pointer; }
+  button.primary { background: #3b5bdb; color: #fff; border-color: #3b5bdb; }
+  input[type=range] { width: 260px; }
+  input[type=number] { width: 70px; font-size: 15px; padding: 4px; }
+  .val { font-weight: 700; min-width: 50px; display: inline-block; }
+  table { border-collapse: collapse; font-size: 14px; }
+  td, th { padding: 4px 10px; border-bottom: 1px solid #eee; text-align: left; }
+  .note { font-size: 13px; color: #6b7489; }
+  .warn { background: #fff4e5; border: 1px solid #f0c27b; padding: 8px 10px; border-radius: 6px; font-size: 13px; }
+  #msg { min-height: 1.2em; font-size: 14px; }
+  #msg.err { color: #d64545; } #msg.ok { color: #1f9d55; }
+</style>
+</head>
+<body>
+<header><strong>ELMO calibration</strong> &middot; head poses, nod, volume, eyes, sounds</header>
+<main>
+  <section style="grid-column: 1 / -1">
+    <div class="warn"><strong>Neck safety:</strong> ELMO's neck is fragile. Move only in small steps, never push the
+      head by hand while torque is on, keep cables free. All angles are clamped to the limits below
+      (firmware itself clamps pan &plusmn;40&deg;, tilt &plusmn;15&deg;). Moves are interpolated in small steps.
+      Calibration is only possible when no session is running (or the session is paused).</div>
+    <div id="msg"></div>
+  </section>
+
+  <section>
+    <h2>Head position</h2>
+    <div class="row"><button id="prepare" class="primary">Prepare robot</button>
+      <span class="note">torque on, look_around/blush off, volume, idle eyes, face participant</span></div>
+    <div class="row">Pan <input type="range" id="pan" step="1"> <span class="val" id="panv"></span>
+      <button data-d="pan:-5">&minus;5</button><button data-d="pan:-1">&minus;1</button>
+      <button data-d="pan:1">+1</button><button data-d="pan:5">+5</button></div>
+    <div class="row">Tilt <input type="range" id="tilt" step="1"> <span class="val" id="tiltv"></span>
+      <button data-d="tilt:-5">&minus;5</button><button data-d="tilt:-1">&minus;1</button>
+      <button data-d="tilt:1">+1</button><button data-d="tilt:5">+5</button></div>
+    <div class="note" id="limits"></div>
+    <div class="row">Save current position as:
+      <button data-save="participant">participant</button><button data-save="card1">card 1 (left)</button>
+      <button data-save="card2">card 2 (middle)</button><button data-save="card3">card 3 (right)</button></div>
+    <div class="note">Sign convention of pan (which direction is the participant's left) is unknown:
+      find out with &plusmn;5 steps first.</div>
+  </section>
+
+  <section>
+    <h2>Saved poses (config/robot.json)</h2>
+    <table id="poses"></table>
+    <div class="row">Test: <button data-look="participant">participant</button><button data-look="card1">card 1</button>
+      <button data-look="card2">card 2</button><button data-look="card3">card 3</button></div>
+  </section>
+
+  <section>
+    <h2>Nod (acknowledgement)</h2>
+    <div class="row">tilt delta (deg) <input type="number" id="noddelta" step="1" min="-12" max="12">
+      hold (s) <input type="number" id="nodhold" step="0.1" min="0.3" max="3">
+      settle after look (s) <input type="number" id="settle" step="0.1" min="0" max="4"></div>
+    <div class="row"><button id="savenod">Save</button><button id="nod" class="primary">Test nod</button></div>
+    <div class="note">Firmware applies a new target only about once per second; holds below ~0.8 s may be skipped.</div>
+  </section>
+
+  <section>
+    <h2>Volume, sounds, eyes</h2>
+    <div class="row">Volume <input type="range" id="vol" min="0" max="100" step="1"> <span class="val" id="volv"></span>
+      <button id="setvol">Set</button><button id="savevol">Save</button></div>
+    <div class="row"><select id="sound"></select><button id="play">Play on robot</button></div>
+    <div class="row"><select id="eyes"></select><button id="showeyes">Show on robot</button></div>
+    <div class="note">Volume is the same fixed value for all participants (protocol Phase 1).</div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var st = null;
+  function api(url, data) {
+    return fetch(url, { method: data === undefined ? "GET" : "POST", cache: "no-store",
+      headers: { "Content-Type": "application/json" }, body: data === undefined ? undefined : JSON.stringify(data) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (r.ok === false) say(r.error, false); return r; });
+  }
+  function say(t, ok) { $("msg").textContent = t; $("msg").className = ok ? "ok" : "err"; }
+  function vals() { return { pan: parseFloat($("pan").value), tilt: parseFloat($("tilt").value) }; }
+  function show() { $("panv").textContent = $("pan").value + "°"; $("tiltv").textContent = $("tilt").value + "°"; }
+  function move() { show(); api("/api/cal/move", vals()).then(function (r) { if (r.ok) say("moved to pan " + r.pan + ", tilt " + r.tilt, true); }); }
+
+  function load() {
+    api("/api/cal/state").then(function (s) {
+      st = s; var L = s.limits;
+      $("pan").min = L.pan_min; $("pan").max = L.pan_max; $("tilt").min = L.tilt_min; $("tilt").max = L.tilt_max;
+      $("limits").textContent = "Limits: pan " + L.pan_min + "…" + L.pan_max + ", tilt " + L.tilt_min + "…" + L.tilt_max +
+        " (config/robot.json → limits)";
+      var r = s.robot, p = s.poses.participant;
+      var cp = r.commanded_pan !== null && r.commanded_pan !== undefined ? r.commanded_pan : p.pan;
+      var ct = r.commanded_tilt !== null && r.commanded_tilt !== undefined ? r.commanded_tilt : p.tilt;
+      $("pan").value = cp; $("tilt").value = ct; show();
+      var t = "<tr><th>pose</th><th>pan</th><th>tilt</th></tr>";
+      Object.keys(s.poses).forEach(function (k) { t += "<tr><td>" + k + "</td><td>" + s.poses[k].pan + "</td><td>" + s.poses[k].tilt + "</td></tr>"; });
+      $("poses").innerHTML = t;
+      $("noddelta").value = s.nod.tilt_delta; $("nodhold").value = s.nod.hold_s; $("settle").value = s.motion.settle_s;
+      $("vol").value = s.volume; $("volv").textContent = s.volume;
+      $("sound").innerHTML = s.sounds.map(function (n) { return "<option>" + n + "</option>"; }).join("");
+      var eyes = [s.eyes.idle, s.eyes.happy, s.eyes.sad, "cg_eyes_look_left.gif", "cg_eyes_look_right.gif"];
+      $("eyes").innerHTML = eyes.filter(function (v, i, a) { return a.indexOf(v) === i; })
+        .map(function (n) { return "<option>" + n + "</option>"; }).join("");
+      if (!s.allowed) say("A session is running: pause it first to calibrate.", false);
+    });
+  }
+  function refreshPoses() {
+    api("/api/cal/state").then(function (s) {
+      var t = "<tr><th>pose</th><th>pan</th><th>tilt</th></tr>";
+      Object.keys(s.poses).forEach(function (k) { t += "<tr><td>" + k + "</td><td>" + s.poses[k].pan + "</td><td>" + s.poses[k].tilt + "</td></tr>"; });
+      $("poses").innerHTML = t;
+    });
+  }
+
+  $("pan").addEventListener("input", show); $("tilt").addEventListener("input", show);
+  $("pan").addEventListener("change", move); $("tilt").addEventListener("change", move);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-d]"), function (b) {
+    b.onclick = function () {
+      var p = b.getAttribute("data-d").split(":"), el = $(p[0]);
+      el.value = Math.max(+el.min, Math.min(+el.max, parseFloat(el.value) + parseFloat(p[1]))); move();
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-save]"), function (b) {
+    b.onclick = function () {
+      var v = vals(); v.target = b.getAttribute("data-save");
+      api("/api/cal/save_pose", v).then(function (r) { if (r.ok) { say("saved " + r.target + " = pan " + r.pan + ", tilt " + r.tilt, true); refreshPoses(); } });
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-look]"), function (b) {
+    b.onclick = function () { api("/api/cal/look", { target: b.getAttribute("data-look") }).then(function (r) { if (r.ok) say("looking at " + b.getAttribute("data-look"), true); }); };
+  });
+  $("prepare").onclick = function () { api("/api/cal/prepare", {}).then(function (r) { if (r.ok) say("prepare sent", true); }); };
+  $("nod").onclick = function () { api("/api/cal/nod", {}).then(function (r) { if (r.ok) say("nod sent", true); }); };
+  $("savenod").onclick = function () {
+    api("/api/cal/save_settings", { nod_tilt_delta: $("noddelta").value, nod_hold_s: $("nodhold").value, settle_s: $("settle").value })
+      .then(function (r) { if (r.ok) say("nod/settle saved", true); });
+  };
+  $("vol").addEventListener("input", function () { $("volv").textContent = $("vol").value; });
+  $("setvol").onclick = function () { api("/api/cal/volume", { volume: $("vol").value }).then(function (r) { if (r.ok) say("volume " + r.volume, true); }); };
+  $("savevol").onclick = function () { api("/api/cal/save_settings", { volume: $("vol").value }).then(function (r) { if (r.ok) say("volume saved: " + r.volume, true); }); };
+  $("play").onclick = function () { api("/api/cal/sound", { name: $("sound").value }).then(function (r) { if (r.ok) say("playing " + $("sound").value, true); }); };
+  $("showeyes").onclick = function () { api("/api/cal/eyes", { name: $("eyes").value }).then(function (r) { if (r.ok) say("showing " + $("eyes").value, true); }); };
+  load();
+})();
+</script>
+</body>
+</html>

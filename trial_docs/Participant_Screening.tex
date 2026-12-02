@@ -1,0 +1,152 @@
+% =====================================================================
+%  Participant Screening -- HRI course project (IST, SRHRI 2026/2027)
+%  Standalone document, compiles with pdflatex (e.g. Overleaf).
+%  Yellow boxes = placeholders that still have to be filled in.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,top=2.2cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ---- helpers --------------------------------------------------------
+\newcommand{\PH}[1]{\colorbox{yellow}{[#1]}}          % placeholder
+\newcommand{\cb}{$\square$}                            % check box
+\newcommand{\fillline}[1]{\rule[-0.1ex]{#1}{0.4pt}}   % blank line
+\newcommand{\StudyTitle}{Making Decisions Together with a Social Robot in a Card Game}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\newcommand{\InstHeader}{%
+  \begin{minipage}[t]{0.70\textwidth}
+    {\large\textsc{T\'ecnico Lisboa -- Instituto Superior T\'ecnico}}\\
+    \textsc{Universidade de Lisboa}\\
+    \textsc{Social Robotics and Human-Robot Interaction 2026/2027}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.27\textwidth}
+    \raggedleft\vspace{0.6ex}\textbf{ID:} \fillline{3.2cm}
+  \end{minipage}}
+
+\begin{document}
+
+\InstHeader
+
+\vspace{1.4cm}
+\begin{center}
+  {\LARGE\bfseries Participant Screening}\\[0.4em]
+  {\large Study: \StudyTitle}
+\end{center}
+
+\vspace{0.6cm}
+\textit{Please fill in this short form. It is stored only under your participant ID -- your name does not appear on it.}
+
+% ---------------------------------------------------------------------
+\vspace{0.8cm}
+\textbf{1. Demographic Data}
+
+\vspace{0.4cm}
+\begin{tabular}{@{}p{3.6cm}l@{}}
+  \textbf{Age:}            & \fillline{2.5cm}\ years \\[1.4ex]
+  \textbf{Gender:}         & \cb\ Female \quad \cb\ Male \quad \cb\ Non-binary / diverse \quad \cb\ Prefer not to say \\[1.4ex]
+  \textbf{Field of study / occupation:} & \fillline{8.5cm} \\
+\end{tabular}
+
+% ---------------------------------------------------------------------
+\vspace{1.0cm}
+\textbf{2. Inclusion Criteria}
+
+\vspace{0.2cm}
+\textit{These questions ensure that you meet the pre-requisites for this study.}
+
+\vspace{0.3cm}
+\begingroup
+\rowcolors{2}{gray!10}{white}
+\begin{tabularx}{\textwidth}{@{\hspace{0.6em}}X C{0.9cm} C{0.9cm}}
+  \rowcolor{gray!20}
+  \textbf{Question} & \textbf{Yes} & \textbf{No} \\
+  1. Are you 18 years of age or older? & \cb & \cb \\
+  2. Is your English good enough to follow spoken instructions (e.g.\ in a lecture held in English)? & \cb & \cb \\
+  3. Do you have normal or corrected-to-normal vision (glasses or contact lenses are fine)? & \cb & \cb \\
+  4. Do you have normal or corrected-to-normal hearing? & \cb & \cb \\
+  5. Are you a member of this project group, or do you know details about how this study is designed (e.g.\ because someone told you)? & \cb & \cb \\
+  6. Have you taken part in this study (the card game with the robot) before? & \cb & \cb \\
+\end{tabularx}
+\endgroup
+
+\vspace{0.2cm}
+{\small\textit{Note: You can take part if you answered ``Yes'' to questions 1--4 and ``No'' to questions 5 and 6. If you are unsure about any question, please ask the experimenter.}}
+
+% ---------------------------------------------------------------------
+\vspace{1.0cm}
+\textbf{3. Prior Experience with Robots}
+
+\vspace{0.2cm}
+\textit{Please select the \textbf{one} statement that best describes you.}
+
+\vspace{0.2cm}
+How much experience do you have with interacting with robots (e.g.\ social robots, robot toys, robots at work, in your studies or in research)?
+
+\vspace{0.3cm}
+\begingroup
+\rowcolors{1}{gray!10}{white}
+\begin{tabularx}{\textwidth}{@{\hspace{0.6em}}C{0.6cm}X}
+  \cb & None -- I have never interacted with a robot. \\
+  \cb & Very little -- I have interacted with a robot once or twice. \\
+  \cb & Some -- I have interacted with robots several times. \\
+  \cb & Quite a lot -- I interact with robots regularly. \\
+  \cb & A lot -- I work, study or do research with robots. \\
+\end{tabularx}
+\endgroup
+
+\vspace{0.6cm}
+\begin{center}
+  \textit{Thank you! Please hand this sheet back to the experimenter.}
+\end{center}
+
+% =====================================================================
+\newpage
+\InstHeader
+
+\vspace{1.4cm}
+\textbf{4. For Use of the Experimenter Only}
+
+\vspace{0.6cm}
+\textbf{Comment on screening / eligibility status:}
+
+\vspace{3.2cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\vspace{0.8cm}
+\begin{center}
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{rl}
+  \textbf{Inclusion criteria met} (Yes to 1--4, No to 5--6): & \cb\ YES \qquad \cb\ NO \\
+  \textbf{Participant eligible:} & \cb\ YES \qquad \cb\ NO \\
+  \textbf{Signed informed consent on file:} & \cb\ YES \qquad \cb\ NO \\
+  \textbf{Assigned condition} (from allocation list): & \cb\ Condition 1 \qquad \cb\ Condition 2 \\
+  \textbf{Date / experimenter initials:} & \fillline{2.8cm}\ / \fillline{1.5cm} \\
+\end{tabular}
+\end{center}
+
+\vspace{0.4cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\vspace{0.3cm}
+{\small\textit{Condition codes are used so that participants cannot infer the manipulation from this sheet.
+The key (Condition 1 / Condition 2) is only listed in the experimenter's Conduction Protocol.
+If the participant is not eligible: thank them, hand out the incentive, mark the ID as ``void'' on the allocation list and do not use any data.}}
+
+\vfill
+\noindent\rule{\textwidth}{0.4pt}\\[0.3ex]
+{\small T\'ecnico Lisboa -- Social Robotics and Human-Robot Interaction 2026/2027 \hfill Project group \PH{group number}}
+
+\end{document}

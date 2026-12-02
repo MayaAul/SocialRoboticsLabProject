@@ -1,0 +1,84 @@
+% =====================================================================
+%  UML state machine of one study session (ELMO card game).
+%  Standalone TikZ figure -- compiles on Overleaf with pdflatex.
+%  Intended width: ONE ACM sigconf column (~8.5 cm). Natural width of the
+%  drawing is ~8.3 cm, so it can be used at 100 % or with
+%     \includegraphics[width=\columnwidth]{state_machine.pdf}
+% =====================================================================
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta,fit,backgrounds,calc}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\footnotesize,
+    >={Stealth[length=1.8mm]},
+    state/.style={draw, rounded corners=2.5mm, fill=blue!6, minimum height=7mm,
+                  text width=21mm, align=center, inner sep=1.5pt},
+    outer/.style={state, text width=15mm},
+    side/.style={state, text width=14mm, fill=orange!12},
+    lbl/.style={font=\scriptsize, inner sep=1pt},
+  ]
+  % ---------------- column A: session start
+  \node[fill, circle, inner sep=2pt] (init) at (0, 1.6) {};
+  \node[outer] (idle)  at (0, 0.75) {Idle};
+  \node[outer] (intro) at (0, -0.6) {Intro\\[-1pt]{\tiny ``Hello! \ldots''}};
+
+  % ---------------- column B: one round (repeated 10 times)
+  \node[state] (sug)   at (3.1, -0.6)  {Suggest\\[-1pt]{\tiny head $\to$ card $X$}};
+  \node[state] (lock)  at (3.1, -1.75) {Locked\\[-1pt]{\tiny speaking suggestion}};
+  \node[state] (tap)   at (3.1, -2.9)  {AwaitTap\\[-1pt]{\tiny cards unlocked}};
+  \node[state] (ack)   at (3.1, -4.05) {Acknowledge\\[-1pt]{\tiny nod}};
+  \node[state] (rev)   at (3.1, -5.2)  {Reveal\\[-1pt]{\tiny flip cards, reaction}};
+  \node[state] (score) at (3.1, -6.35) {ScoreUpdate\\[-1pt]{\tiny score, CSV row}};
+
+  % ---------------- column A: session end
+  \node[outer] (close) at (0, -6.35) {Closing\\[-1pt]{\tiny ``That was fun! \ldots''}};
+  \node[outer] (end)   at (0, -7.65) {End};
+  \node[draw, circle, inner sep=2.2pt] (fin) at (0, -8.5) {};
+  \node[fill, circle, inner sep=1.3pt] at (fin) {};
+
+  % ---------------- column C: experimenter interventions
+  \node[side] (pause) at (6.5, -2.3) {Paused\\[-1pt]{\tiny cards locked}};
+  \node[side] (abort) at (6.5, -5.2) {Aborted\\[-1pt]{\tiny partial row}};
+
+  % ---------------- composite "round" frame (extra coordinates widen it to the left)
+  \coordinate (fl) at (1.25, -3.5);
+  \coordinate (fr) at (4.62, -3.5);
+  \begin{scope}[on background layer]
+    \node[draw, dashed, rounded corners=1mm, inner xsep=2mm, inner ysep=2mm,
+          fit=(sug)(score)(fl)(fr),
+          label={[lbl, anchor=south]north:{round $r = 1,\dots,10$}}] (round) {};
+  \end{scope}
+
+  % ---------------- transitions
+  \draw[->] (init) -- (idle);
+  \draw[->] (idle) -- node[lbl, right] {start} (intro);
+  \draw[->] (intro) -- node[lbl, above] {$r{:=}1$} (sug);
+  \draw[->] (sug)  -- node[lbl, left] {head settled} (lock);
+  \draw[->] (lock) -- node[lbl, left] {$t \ge d_{\mathrm{wav}}{+}\lambda{+}\mu$} (tap);
+  \draw[->] (tap)  -- node[lbl, left, align=right] {first valid tap\\[-1pt](others ignored)} (ack);
+  \draw[->] (ack)  -- node[lbl, left] {nod done} (rev);
+  \draw[->] (rev)  -- node[lbl, left] {reaction done} (score);
+  \draw[->] (score.east) -- ++(0.3, 0) |- node[lbl, pos=0.25, left] {$r{<}10$: $r{+}{+}$} (sug.east);
+  \draw[->] (score) -- node[lbl, above] {$r{=}10$} (close);
+  \draw[->] (close) -- (end);
+  \draw[->] (end) -- (fin);
+
+  \coordinate (pin)  at ($(pause.west)+(0, 0.12)$);
+  \coordinate (pout) at ($(pause.west)+(0,-0.12)$);
+  \draw[->] (round.east |- pin) -- node[lbl, above] {pause} (pin);
+  \draw[->] (pout) -- node[lbl, below] {resume} (round.east |- pout);
+  \draw[->] (round.east |- abort.west) -- node[lbl, above] {end} (abort.west);
+  \draw[->] (pause) -- node[lbl, right] {end} (abort);
+  \draw[->] (abort.south) |- (end.east);
+
+  % ---------------- legend
+  \node[lbl, anchor=north west, align=left, text width=58mm] at (1.0, -7.95)
+    {start: experimenter enters the participant ID (condition looked up).
+     $d_{\mathrm{wav}}$: known WAV duration, $\lambda$: audio latency, $\mu$: margin.
+     Pause/end also possible during Intro and Closing.
+     Only the suggestion sentence differs between conditions.};
+\end{tikzpicture}
+\end{document}
